@@ -7,7 +7,7 @@ const FAQ: [string, string][] = [
   ['What does my share link show?', "Your username, Spotify age, city, the songs you entered and your note. It never shows your contact. Anyone who opens it can tap “That's me” and their form is pre-filled with your details."],
   ['Who can see what I enter?', 'People who come up as possible twins, plus anyone you send your share link to. Your contact is revealed only when you both name each other. The public ticker shows cities, ages and songs, never usernames.'],
   ['Can I change or delete my entry?', 'Yes. On the device you used, your results show Edit and Delete buttons. Delete removes your entry and your share link stops working.'],
-  ['Is this run by Spotify?', "No. Audio Twin is an independent fan project and isn't affiliated with or endorsed by Spotify. We never ask for your Spotify password."],
+  ['Is this run by Spotify?', "No. Audio Twin is an independent project and isn't endorsed by Spotify. We would never ask for your Spotify password."],
 ];
 
 export default function Home() {

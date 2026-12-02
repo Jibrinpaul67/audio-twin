@@ -36,10 +36,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </nav>
         {children}
         <footer className="band">
-          <div className="wrap">
-            <span>Audio Twin · an independent project, not endorsed by Spotify.</span>
-            <span>Never share your password with anyone.</span>
-          </div>
+<div className="wrap">
+  <span>
+    Enjoying Audio Twin?{" "}
+    <a
+      href="https://github.com/sponsors/Jibrinpaul67"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Sponsor me on GitHub ❤️
+    </a>
+  </span>
+</div>
+          
         </footer>
       </body>
     </html>

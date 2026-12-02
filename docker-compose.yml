@@ -1,0 +1,25 @@
+# Local full stack: docker compose up --build  →  http://localhost:3000
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: audiotwin, POSTGRES_PASSWORD: audiotwin, POSTGRES_DB: audiotwin }
+    ports: ["5432:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U audiotwin"], interval: 3s, retries: 20 }
+  api:
+    build: ./apps/api
+    environment:
+      DATABASE_URL: postgres://audiotwin:audiotwin@db:5432/audiotwin
+      WEB_ORIGIN: http://localhost:3000
+      WRAPPED_YEAR: "2026"
+    ports: ["4000:4000"]
+    depends_on: { db: { condition: service_healthy } }
+  web:
+    build:
+      context: ./apps/web
+      args: { NEXT_PUBLIC_API_URL: http://localhost:4000, NEXT_PUBLIC_SITE_URL: http://localhost:3000 }
+    environment: { API_URL: http://api:4000 }
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes:
+  dbdata:

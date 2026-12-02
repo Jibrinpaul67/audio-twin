@@ -1,0 +1,10 @@
+{
+  "name": "audiotwin",
+  "private": true,
+  "workspaces": ["apps/api", "apps/web"],
+  "scripts": {
+    "dev:api": "npm run start:dev -w @audiotwin/api",
+    "dev:web": "npm run dev -w @audiotwin/web",
+    "build": "npm run build -w @audiotwin/api && npm run build -w @audiotwin/web"
+  }
+}

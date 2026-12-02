@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <footer className="band">
           <div className="wrap">
-            <span>Audio Twin · an independent fan project, not affiliated with Spotify.</span>
+            <span>Audio Twin · an independent project, not endorsed by Spotify.</span>
             <span>Never share your password with anyone.</span>
           </div>
         </footer>
